@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cancer Conjectures</title>
-  <meta name="description" content="Explore eight open questions in cancer research. A proposed collaboration between scientists at Mass General Brigham and the Broad Institute.">
+  <meta name="description" content="Explore a proposed collaboration between researchers at Mass General Brigham and the Broad Institute to connect clues across labs and invite the world to help test cancer predictions.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHgyPSIuOSIgeTE9IjAiIHkyPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzA5YzViMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NjllMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMzEgOWExNS41IDE1LjUgMCAxIDAgMCAyMiIgc3Ryb2tlPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0zMSAxNWE5IDkgMCAxIDAgMCAxMCIgc3Ryb2tlPSIjMzI1NmRlIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIyMCIgcj0iMi40IiBmaWxsPSIjNjMzZWUwIi8+PC9zdmc+Cg==" type="image/svg+xml">
   <style>
@@ -110,6 +110,10 @@ dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
 #body h3{font-size:22px;margin:30px 0 10px}
 #body p{color:#414954}
 #body a{display:block;color:var(--blue);margin-top:10px}
+#body details{margin-top:16px}
+#body summary{cursor:pointer;color:var(--blue);font-weight:500}
+#body summary:hover{text-decoration:underline}
+#body details p{margin-top:10px}
 #body .box{background:#eff6ff;padding:22px;border-radius:18px;margin:26px 0}
 #body .box h3{margin:0 0 10px;color:#005ab8}
 .dfoot{border-top:1px solid var(--rule)}
@@ -166,7 +170,7 @@ dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
       <div class="eyebrow preview">Concept preview</div>
       <h1 id="name">Cancer<br><span>Conjectures</span></h1>
       <p>What if the clue one cancer lab needs is already in the hands of another?</p>
-      <p class="intro">We propose bringing scientists and AI agents together to connect those clues, publish bold predictions and invite the world to test them.</p>
+      <p class="intro">Our vision is to bring scientists and AI agents together to uncover unexpected connections, publish bold predictions and invite the world to help test them.</p>
       <div class="actions"><a class="pill" href="#conjectures">Explore conjectures <span aria-hidden="true">↓</span></a><a class="text-link" href="#vision">Our vision <span aria-hidden="true">›</span></a></div>
     </div>
     <canvas id="cell" aria-hidden="true"></canvas>
@@ -175,7 +179,7 @@ dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
     <div class="wrap section">
       <div class="eyebrow">The collection</div>
       <h2>Open questions in cancer.</h2>
-      <p class="lead">Each conjecture makes a prediction. Explore the published evidence, a competing explanation and what could prove the prediction wrong.</p>
+      <p class="lead">A conjecture is a prediction backed by evidence and still open to challenge. Explore why each one matters, what could prove it wrong and how you could help.</p>
       <div class="tools"><div class="filters" role="group" aria-label="Filter by research theme"></div>
       <label class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search by cancer or gene" aria-label="Search by cancer or gene"></label></div>
       <p id="count" role="status"></p>
@@ -187,32 +191,32 @@ dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
   <section id="vision" class="section wrap">
     <div class="eyebrow">Our vision</div>
     <h2>Make the question public.<br><span class="soft">Follow it to an answer.</span></h2>
-    <p class="lead">An AI model can read a paper. It cannot know which experiment surprised a scientist last week or why a clinician doubts the simplest explanation. We want those observations to shape what AI helps us ask next.</p>
+    <p class="lead">An AI agent can search thousands of papers. A clinician can spot the one case that challenges the prevailing view. We want to bring those insights together and let anyone follow the science as it unfolds.</p>
     <div class="path">
       <article>
         <div class="layer">Layer 0</div>
         <h3>Find the people.</h3>
-        <p>The Cancer Data Collaboratory maps labs, datasets and research tools at the Krantz Family Center for Cancer Research. Built by Luca Pinello and Ignacio Vázquez-García, it gives us a starting point for connecting groups that may hold different parts of an answer.</p>
+        <p>The Cancer Data Collaboratory, built by Ignacio Vázquez-García and Luca Pinello, maps labs, datasets and tools at the Krantz Family Center for Cancer Research. A team with a puzzling result can use it to find another lab with the data or expertise to explain it.</p>
         <a class="text-link" target="_blank" rel="noopener" href="https://vazquezgarcialab.mgh.harvard.edu/collaboratory/">Explore the Collaboratory ↗︎</a>
       </article>
       <article>
         <div class="layer">Layer 1</div>
         <h3>Publish a prediction.</h3>
-        <p>With permission, AI agents could compare a lab’s observation with papers and other data. Generative AI could propose several explanations. Scientists would check the sources, look for contradictions and publish a prediction that distinguishes between them.</p>
+        <p>With permission, scientists and AI agents could connect a lab’s unpublished observations to evidence from other teams. Together they would propose explanations, challenge each other’s reasoning and choose which predictions to put forward for independent review.</p>
         <a class="text-link" href="#conjecture/lung-resistance">Read an example ›</a>
       </article>
       <article>
         <div class="layer">Layer 2</div>
         <h3>Put it to the test.</h3>
-        <p>Each published conjecture would have a plan for validation. An internal lab, an independent group or a joint team would take it on. The public page would follow the evidence, including a failed prediction, an inconclusive test or a more interesting question.</p>
-        <a class="text-link" href="#join">Bring a test ›</a>
+        <p>Once a prediction passes review, we would publish it and invite partners to help. A lab at Mass General Brigham or Broad, an outside group or a joint team would test it. You could follow who joined, what they learned and what changed, even if the evidence was inconclusive or the prediction proved wrong.</p>
+        <a class="text-link" href="#join">Get involved ›</a>
       </article>
     </div>
   </section>
   <section id="about" class="pale">
     <div class="wrap section split">
       <div><div class="eyebrow">About</div><h2>Who’s behind<br>the idea?</h2>
-      <p class="lead">Cancer Conjectures is a proposed collaboration between researchers at Mass General Brigham and the Broad Institute.</p>
+      <p class="lead">Cancer Conjectures is a proposed collaboration between researchers at Mass General Brigham and the Broad Institute. Our aim is to connect what clinicians see in patients with what scientists discover in the lab, so teams can pursue questions they might never ask on their own.</p>
       <p class="note">This concept preview illustrates how the initiative could work. Institutional participation and individual roles are proposed.</p></div>
       <div><h3>Proposed founding group</h3>
       <ul class="people">
@@ -226,14 +230,14 @@ dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
   <section id="join" class="section wrap">
     <div class="eyebrow">Get involved</div>
     <h2>Which question would you take on?</h2>
-    <p class="lead">Tell us which conjecture caught your attention and what you could bring to it. Select an invitation to start an email to Luca Pinello.</p>
+    <p class="lead">You may already have the evidence or technology another team needs. You could also help fund an independent test. Choose an invitation to email Luca Pinello.</p>
     <div class="invitations">
-      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Research%20collaboration"><h3>Research labs</h3>Challenge a prediction or propose an independent test.</a>
-      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Pharma%20and%20biotech"><h3>Pharma &amp; biotech</h3>Bring a model, a compound or a way to measure a response.</a>
-      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20AI%20partnership"><h3>AI &amp; technology</h3>Compare predictions on a question whose answer is still unknown.</a>
-      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Philanthropy"><h3>Philanthropy</h3>Help a team pursue a question and share the answer with everyone.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Research%20collaboration"><h3>Research labs</h3>Tell us about a finding that challenges a prediction, or offer to test it independently.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Pharma%20and%20biotech"><h3>Pharma &amp; biotech</h3>Explore how a model, a compound or a way to measure a response could help answer a question.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20AI%20partnership"><h3>AI &amp; technology</h3>Put your AI’s predictions to the test against results an independent team has yet to reveal.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Philanthropy"><h3>Philanthropy</h3>Explore supporting one study or a whole area of cancer research. Follow what the scientists learn along the way.</a>
     </div>
-    <p class="note">Please keep initial inquiries free of confidential information and patient details.</p>
+    <p class="note">Start with a nonconfidential conversation. Please leave out patient details, private data and unpublished findings.</p>
   </section>
 </main>
 <footer><div class="wrap">
@@ -684,11 +688,14 @@ window.illustrate = function illustrate(canvas,index) {
 window.cases = [
   {
     id: '001',
+    why: "Lung tumors can resist the same drug in different ways. An early clue about which path a tumor will take could help researchers decide which strategy to study first.",
+    partner: "A lung cancer lab could offer independent observations of how tumors changed over time.",
+    result: "Did early changes in cell behavior reveal more about the path to resistance than DNA alone?",
     slug: 'lung-resistance',
     disease: 'Lung cancer',
     theme: 'Treatment resistance',
     title: 'Can we see resistance coming?',
-    teaser: 'A change in cell identity may reveal how a lung tumor will escape treatment before its DNA gives us the answer.',
+    teaser: 'A shift in how lung cancer cells behave could reveal their path to drug resistance more clearly than changes in DNA alone.',
     prediction: 'In models of EGFR-mutant lung cancer, early changes in cell identity will predict the route of resistance to osimertinib more accurately than DNA mutations alone.',
     evidence: 'Researchers studied 83 lung cancer samples collected at different stages of treatment. They found two common paths to resistance. Some tumors switched a growth signal called MAPK back on while keeping their original identity. Others changed cell identity while MAPK activity stayed low. Cells with altered identities were rare before treatment and more common when the cancer progressed. Whether those early clues can predict the path ahead remains open.',
     counter: 'The early shift could be a temporary response to stress that occurs in tumors headed down either path.',
@@ -700,11 +707,14 @@ window.cases = [
   },
   {
     id: '002',
+    why: "If a second target adds little, researchers could pursue the simpler approach first. A clear benefit from targeting both would make a stronger case for developing a combination.",
+    partner: "A melanoma lab and a genomics group could bring evidence on the same two genes from different sets of cancer cells.",
+    result: "Was the extra effect large enough to justify pursuing both targets?",
     slug: 'melanoma-gene-pair',
     disease: 'Melanoma',
     theme: 'Gene pairs',
-    title: 'Does the second target add enough to matter?',
-    teaser: 'Two genes help some melanoma cells grow. In a particular cell state, targeting one may do nearly as much as targeting both.',
+    title: 'Can one target slow melanoma cell growth as much as two?',
+    teaser: 'Two genes help some melanoma cells grow. Blocking one of them may do nearly as much as blocking both.',
     prediction: 'In melanoma models with high levels of MITF, blocking DUSP4 and DUSP6 together will add too little growth inhibition over the stronger single target to warrant pursuing the pair.',
     evidence: 'One study found that melanoma cells carrying certain BRAF or NRAS mutations grew poorly when they lost both DUSP4 and DUSP6. A separate team found that reducing DUSP4 alone could slow growth in melanoma models with high levels of MITF, a regulator of cell identity. The two findings raise a practical question about how much the second target contributes in that particular group.',
     counter: 'Differences in how thoroughly each study suppressed the genes could hide a real advantage for the pair.',
@@ -717,6 +727,9 @@ window.cases = [
   },
   {
     id: '003',
+    why: "Two tumors that start in the same organ can rely on different proteins to grow. A pattern of gene activity could help scientists choose which tumors to study together.",
+    partner: "A second team could bring evidence from tumors that were absent from the original study.",
+    result: "Did gene activity predict which tumors needed TP63 more accurately than the organ where the cancer began?",
     slug: 'biliary-tp63',
     disease: 'Biliary tract cancer',
     theme: 'Biomarkers',
@@ -734,11 +747,14 @@ window.cases = [
   },
   {
     id: '004',
+    why: "Researchers can screen thousands of drugs in a dish. A reliable way to narrow the list could help them decide which drugs deserve a closer look in more realistic tumor models.",
+    partner: "A biotech partner could offer independent results from 3D models for drugs in the Broad’s PRISM screen.",
+    result: "Which approach did a better job of putting active drugs near the top of the list?",
     slug: 'drug-response-in-3d',
     disease: 'Multiple cancers',
     theme: 'Drug response',
     title: 'Which drug discoveries hold up in 3D?',
-    teaser: 'A molecular resemblance might help us tell which findings from a flat dish carry over to a three-dimensional tumor model.',
+    teaser: 'Matching patterns of gene activity could help us predict which drugs that work in a flat dish will also work in a 3D model of a tumor.',
     prediction: 'Matching a 3D model to cell lines with similar gene activity will rank promising drugs more accurately than matching by the organ where the cancer began.',
     evidence: 'The Broad Institute’s PRISM screen compared 4,518 drugs across 578 cancer cell lines. Some drugs affected only a subset of lines, and researchers could link several of these patterns to molecular features. Separately, the Cancer Dependency Map found that cancer cells can rely on different genes when grown in three dimensions. Whether drug responses carry over between the two settings is a distinct question.',
     counter: 'The architecture of a 3D model can change how much drug reaches each cell. Gene activity measured in a flat dish might miss that effect.',
@@ -751,6 +767,9 @@ window.cases = [
   },
   {
     id: '005',
+    why: "Even as the number of cancer cells in the blood falls, some may escape treatment. Tracking which cells remain could help researchers recognize early signs of resistance.",
+    partner: "A clinical research team could assess the prediction within an approved study of cancer cells in the blood.",
+    result: "Did knowing which cells remained improve predictions beyond counting them?",
     slug: 'dll3-blood-marker',
     disease: 'Small cell lung cancer',
     theme: 'Biomarkers',
@@ -768,6 +787,9 @@ window.cases = [
   },
   {
     id: '006',
+    why: "Two tumors can contain the same mix of cells arranged in different ways. If location matters, scientists studying why a tumor returns would have a reason to preserve that map.",
+    partner: "Pathologists could help a brain cancer team compare maps of tumors when they first appeared and when they returned.",
+    result: "Did the map help predict which cells would dominate when the tumor returned?",
     slug: 'glioblastoma-neighborhoods',
     disease: 'Glioblastoma',
     theme: 'Cell states',
@@ -785,6 +807,9 @@ window.cases = [
   },
   {
     id: '007',
+    why: "Two tumors can look alike on average even when their individual cells differ. Measuring both clues in each cell could reveal which tumors depend on a particular protein to grow.",
+    partner: "A pancreatic cancer team could bring measurements for individual cells alongside evidence about what those cells need to grow.",
+    result: "Did measuring individual cells reveal a dependence that the tumor average missed?",
     slug: 'pancreatic-cell-averages',
     disease: 'Pancreatic cancer',
     theme: 'Biomarkers',
@@ -802,11 +827,14 @@ window.cases = [
   },
   {
     id: '008',
+    why: "A poor outcome can mean the cancer is more aggressive, the drug helps less, or both. Telling these possibilities apart could change how researchers interpret a trial.",
+    partner: "Imaging specialists and a clinical trial team could examine this question together within an approved study.",
+    result: "Did the share of cancer in the liver predict a difference in the added benefit of immunotherapy?",
     slug: 'colorectal-liver-burden',
     disease: 'Colorectal cancer',
     theme: 'Drug response',
     title: 'Does it matter how much cancer is in the liver?',
-    teaser: 'A scan can tell us more than whether cancer has reached the liver. Could that extra detail help explain trial results?',
+    teaser: 'Where cancer has spread, and how much of it is in the liver, may shed light on why the benefits of immunotherapy vary.',
     prediction: 'In microsatellite-stable colorectal cancer of similar total volume, a larger share of tumor in the liver will predict less added benefit from checkpoint immunotherapy more precisely than a yes-or-no record of liver spread.',
     evidence: 'A retrospective study followed 132 people with metastatic colorectal cancer of a common molecular type called microsatellite-stable. All received treatment that included an immune checkpoint inhibitor. The 93 people with liver metastases had poorer outcomes as a group. Because everyone received immunotherapy, the study could not tell whether liver involvement altered the benefit of that treatment or simply signaled a worse outlook overall.',
     counter: 'A high share of disease in the liver could predict a worse outcome equally strongly with or without immunotherapy.',
@@ -874,7 +902,7 @@ window.cases = [
     }
     document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===theme));
     $('#count').textContent = items.length ? (filtered ? items.length + ' matching' : all ? 'All 8' : '3 featured') +
-      (items.length===1?' conjecture':' conjectures')+'  ·  Illustrative hypotheses awaiting testing' :
+      (items.length===1?' conjecture':' conjectures')+'  ·  These are examples. None has been selected for testing.' :
       'No matches. Try another term or clear your filters.';
     expand.hidden = !!filtered && items.length>0;
     expand.textContent = !items.length?'Clear filters':all?'Show featured questions':'View all 8 conjectures';
@@ -888,6 +916,45 @@ window.cases = [
     if (all) {cards.children[3].focus({preventScroll:true});cards.children[3].scrollIntoView({block:'start'});}
     else $('#conjectures').scrollIntoView();
   };
+  // This is a concept preview. Only the visitor's mail client handles inquiries.
+  const invitations = [
+    ['Follow this conjecture', 'Updates', 'Please let me know if this question advances or if public updates become available.'],
+    ['Contribute evidence', 'Evidence', 'I may have relevant evidence. Could we discuss what would be useful and what can be shared?'],
+    ['Propose a collaboration', 'Collaboration', 'I would like to discuss how my team could help investigate this question.'],
+    ['Discuss funding a study', 'Support', 'I would like to discuss how I could support an independent study of this question.']
+  ];
+  function publicLink(c){
+    return 'https://pinellolab.github.io/cancer-conjectures/#conjecture/'+c.slug;
+  }
+  function participation(c){
+    const section = el('section','');
+    section.append(el('h3','Get involved'),
+      el('p','Each link opens an email draft to Luca Pinello. Choose “Follow” to request updates if this question advances. Please leave out patient details, private data and unpublished findings.'));
+    for(const [label, topic, body] of invitations){
+      const a = el('a', label+' ↗︎');
+      const subject = 'Cancer Conjectures '+c.id+' | '+topic+' | '+c.title;
+      const message = ['Hi Luca,', '', body, '', c.title, publicLink(c)].join('\r\n');
+      a.href = 'mailto:lpinello@mgh.harvard.edu?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+      section.append(a);
+    }
+    return section;
+  }
+  function examplePath(c){
+    const details=el('details','');
+    details.append(el('summary','How this could unfold'));
+    const steps = [
+      ['Publication', 'After independent review, the team would publish its prediction and the evidence behind it.'],
+      ['Partnership', c.partner],
+      ['Testing', 'The teams would agree on what would count as a meaningful result, then test the prediction against independent evidence.'],
+      ['Results', c.result+' The public update would explain what the evidence showed, including any uncertainty, and what the team would do next.']
+    ];
+    for(const [stage,description] of steps){
+      const p=el('p','');
+      p.append(el('strong',stage+'  ·  '),description);
+      details.append(p);
+    }
+    return details;
+  }
   function route(){
     const index = cases.findIndex(c => location.hash==='#conjecture/'+c.slug);
     if (index===-1) {
@@ -895,24 +962,24 @@ window.cases = [
       document.title=originalTitle; return;
     }
     const c=cases[index], article=$('#body');
-    $('#number').textContent='Conjecture '+c.id+'  ·  Preview';
+    $('#number').textContent='Conjecture '+c.id+'  ·  Example only';
     document.title=c.title+' | Cancer Conjectures';
     const title=el('h2',c.title);title.id='detail-title';
     const box=el('div','','box');box.append(el('h3','The prediction'),el('p',c.prediction));
-    article.replaceChildren(el('div',c.disease+'   /   '+c.theme,'meta'),title,el('p',c.teaser,'lead'),box);
+    article.replaceChildren(el('div',c.disease+'   /   '+c.theme,'meta'),title,el('p',c.teaser,'lead'),
+      el('h3','Why it matters'),el('p',c.why),box);
     for(const [name,value] of [
       ['What we know',c.evidence],['Another explanation',c.counter],
       ['What would change our minds',c.test],['Who could help',c.need]
     ]) article.append(el('h3',name),el('p',value));
-    const invite=el('a','Discuss this conjecture ↗︎');
-    invite.href='mailto:lpinello@mgh.harvard.edu?subject='+encodeURIComponent('Cancer Conjectures '+c.id+' | '+c.title);
-    article.append(invite,el('h3','Published research'));
+    article.append(examplePath(c),participation(c),el('h3','Published research'));
     for(const ref of c.refs){
       const a=el('a',ref.label+' ↗︎');a.href=ref.url;a.target='_blank';a.rel='noopener';article.append(a);
     }
-    article.append(el('p','Illustrative, untested hypothesis · December 2026. This question cannot guide care. Please omit confidential information and patient details from inquiries.','note'));
+    article.append(el('p','Illustrative example · December 2026. No study has been selected. This prediction cannot guide diagnosis or treatment.','note'));
     $('#next').href='#conjecture/'+cases[(index+1)%cases.length].slug;
     copy.textContent='Copy link';
+    copy.dataset.link=publicLink(c);
     if (!modal.open) modal.showModal();
     modal.scrollTop=0;$('#close').focus({preventScroll:true});
   }
@@ -936,8 +1003,9 @@ window.cases = [
   modal.onclick=e=>{if(e.target===modal) dismiss();};
   $('#close').onclick=dismiss;
   copy.onclick=async()=>{
-    try{await navigator.clipboard.writeText(location.href);copy.textContent='Link copied';}
-    catch{window.prompt('Copy this link',location.href);}
+    const link=copy.dataset.link;
+    try{await navigator.clipboard.writeText(link);if(copy.dataset.link===link) copy.textContent='Link copied';}
+    catch{window.prompt('Copy this link',link);}
   };
   window.addEventListener('hashchange',route);
   render();route();
