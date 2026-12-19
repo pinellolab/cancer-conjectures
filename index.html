@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cancer Conjectures</title>
+  <meta name="description" content="Explore eight open questions in cancer research. A proposed collaboration between scientists at Mass General Brigham and the Broad Institute.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHgyPSIuOSIgeTE9IjAiIHkyPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzA5YzViMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NjllMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMzEgOWExNS41IDE1LjUgMCAxIDAgMCAyMiIgc3Ryb2tlPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0zMSAxNWE5IDkgMCAxIDAgMCAxMCIgc3Ryb2tlPSIjMzI1NmRlIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIyMCIgcj0iMi40IiBmaWxsPSIjNjMzZWUwIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+:root{--ink:#14161a;--blue:#0865ca;--gray:#565e6b;--pale:#f5f7fa;--rule:#dce1e9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;color:var(--ink);background:white;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.012em}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #3f76ed;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.06;text-wrap:balance}
+[hidden]{display:none!important}
+.skip{position:fixed;left:15px;top:-100px;z-index:99;background:#fff;padding:10px}
+.skip:focus{top:10px}
+.wrap{margin:auto;width:min(86%,1160px)}
+header{position:sticky;top:0;z-index:4;background:#ffffffed;backdrop-filter:saturate(160%) blur(22px);border-bottom:1px solid #12285512}
+.bar,.brand,nav,.actions,.tools,.filters,.lookup,.dbar,.dfoot,.invitations a,.layer,footer>.wrap{display:flex;align-items:center}
+.bar,.tools,.dbar,.dfoot,footer>.wrap{justify-content:space-between}
+.bar{height:68px}
+.brand{font-size:19px;letter-spacing:-.045em;gap:8px;font-weight:650;white-space:nowrap}
+nav{gap:34px;font-size:14px;font-weight:500}
+#toggle{display:none}
+.pill{display:inline-flex;gap:14px;align-items:center;justify-content:center;padding:14px 23px;line-height:1.25;border-radius:100px;background:var(--blue);color:white;font-weight:500;font-size:16px;transition:background .2s,transform .2s}
+.pill:hover{background:#0758ad;color:white;transform:translateY(-1px)}
+.dark{font-size:14px;background:var(--ink);padding:10px 18px}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(555px,47.5vw,690px);padding:65px 0 76px}
+.hero-text{position:relative;z-index:1;width:52%;pointer-events:none}
+.hero-text a,.hero-text p,.hero-text h1{pointer-events:auto}
+#cell{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:54%;aspect-ratio:1.1;display:block}
+.eyebrow,.layer,#number{font-size:13px;line-height:1.3;text-transform:uppercase;letter-spacing:.115em;font-weight:650;color:var(--blue)}
+.preview{display:flex;align-items:center;gap:9px;color:#436078;font-size:12px}
+.preview:before{content:"";width:8px;height:8px;border-radius:50%;background:#049c9c}
+h1{font-size:clamp(65px,7.88vw,107px);letter-spacing:-.073em;line-height:.95;margin:24px 0 28px -.05em;font-weight:650}
+h1 span{background:linear-gradient(100deg,#009d9a 0%,#0573d6 43%,#4b4ee3 98%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-text p{font-size:clamp(21px,1.9vw,27px);line-height:1.23;letter-spacing:-.035em;max-width:19em;font-weight:500;text-wrap:balance}
+.hero-text p.intro{margin-top:15px;max-width:26em;font-size:clamp(16px,1.4vw,19px);color:var(--gray);line-height:1.43;font-weight:400;letter-spacing:-.016em;text-wrap:pretty}
+.actions{margin-top:31px;gap:28px}
+.text-link{font-weight:500;color:var(--blue);font-size:16px}
+.text-link:hover,#body a:hover{text-decoration:underline}
+.text-link span{font-size:1.3em;vertical-align:-.04em;margin-left:3px}
+.section{padding:clamp(72px,7vw,108px) 0}
+.pale,footer{background:var(--pale)}
+h2{font-size:clamp(44px,4.7vw,65px);font-weight:620;letter-spacing:-.055em;margin:15px 0 22px -.03em}
+.soft{color:#747e90}
+.lead{font-size:clamp(19px,1.65vw,23px);letter-spacing:-.028em;line-height:1.42;color:var(--gray);max-width:36em;text-wrap:pretty}
+.tools{margin:36px 0 20px;gap:12px;flex-wrap:wrap}
+.filters{flex-wrap:wrap;gap:7px}
+.filters button,.lookup,.outline{border:1px solid var(--rule);border-radius:50px;background:white;color:var(--ink);padding:9px 15px;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.outline:hover,.filters button:hover{border-color:var(--blue);color:var(--blue);background:white}
+.lookup{padding:9px 14px;gap:7px;color:var(--gray)}
+.lookup svg{stroke:currentColor;fill:none;stroke-width:1.8;width:18px}
+input{padding:0;border:0;background:transparent;width:183px;min-width:0}
+.lookup:focus-within{outline:2px solid var(--blue)}
+input:focus{outline:0}
+#count,.note{font-size:14px;color:var(--gray);margin:20px 0 0}
+#count{margin:0 0 16px}
+#cards,.path,.invitations,.split{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border-radius:24px;box-shadow:0 5px 20px #1d395008;overflow:hidden;display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s}
+.card:hover{color:inherit;transform:translateY(-4px);box-shadow:0 12px 32px #1d395016}
+.card canvas{width:100%;aspect-ratio:2.1;display:block}
+.inside{padding:24px 25px;display:flex;flex-direction:column;flex:1}
+.meta{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.01em}
+h3{font-size:clamp(24px,2vw,29px);font-weight:610;letter-spacing:-.04em;line-height:1.14}
+.card h3{margin:13px 0 12px}
+.card p,.path p{color:var(--gray);font-size:16px;margin:0 0 26px;text-wrap:pretty}
+.card .text-link,.path a{margin-top:auto}
+.card .text-link{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.card .text-link:after{content:"→";font-size:22px}
+.center{text-align:center}
+#expand{margin-top:34px;padding:13px 24px;font-size:16px}
+.path{gap:5%;margin-top:62px}
+.layer{margin-bottom:26px;gap:16px}
+.layer:after{content:"";border-top:1px solid #b8cbdc;flex:1}
+.path article{display:flex;flex-direction:column}
+.path p{margin-top:18px;font-size:17px}
+.split{grid-template-columns:1fr 1fr;gap:10%}
+.split h3{font-size:24px}
+.people{padding:0;list-style:none;margin:22px 0 0}
+.people a{position:relative;display:block;border-top:1px solid var(--rule);font-size:21px;letter-spacing:-.03em;font-weight:550;padding:16px 25px 16px 0}
+.people a:after,.invitations a:after{content:"↗︎";position:absolute;right:0;color:var(--blue);font-size:18px;top:19px}
+.people small{display:block;font-size:15px;letter-spacing:-.01em;font-weight:400;color:var(--gray)}
+.tag{display:inline-block;font-size:13px;vertical-align:3px;padding:3px 10px;color:#0059b0;background:#e0edff;letter-spacing:0;border-radius:20px;margin-left:6px}
+.invitations{grid-template-columns:repeat(2,1fr);margin-top:40px;gap:15px}
+.invitations a{border:1px solid var(--rule);border-radius:20px;display:block;padding:27px 46px 27px 25px;position:relative;color:var(--gray)}
+.invitations a:hover{border-color:var(--blue)}
+.invitations h3{font-size:22px;color:var(--ink);margin-bottom:9px}
+.invitations a:after{right:24px;top:25px}
+footer>.wrap{padding:40px 0;gap:30px;font-size:14px;flex-wrap:wrap}
+footer p{font-size:13px;color:var(--gray);max-width:540px}
+footer .brand{font-size:16px}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;width:min(730px,94vw);max-width:none;max-height:92dvh;color:var(--ink);border-radius:24px;overscroll-behavior:contain}
+dialog::backdrop{background:#15223970;backdrop-filter:blur(7px)}
+.dbar,.dfoot{background:#fffffff2;backdrop-filter:blur(15px);padding:16px 6%;gap:12px}
+.dbar{position:sticky;top:0;border-bottom:1px solid var(--rule)}
+#close{font-size:27px;line-height:1;background:var(--pale);width:38px;height:38px;border-radius:50%}
+#body{padding:28px 6%}
+#body h2{font-size:clamp(33px,4vw,48px)}
+#body h3{font-size:22px;margin:30px 0 10px}
+#body p{color:#414954}
+#body a{display:block;color:var(--blue);margin-top:10px}
+#body .box{background:#eff6ff;padding:22px;border-radius:18px;margin:26px 0}
+#body .box h3{margin:0 0 10px;color:#005ab8}
+.dfoot{border-top:1px solid var(--rule)}
+@media(max-width:1080px){#cards{gap:15px}.inside{padding:21px}.wrap{width:89%}nav{gap:24px}.hero{padding:52px 0}.hero-text p{max-width:93%}.hero-text p.intro{max-width:92%}.path{gap:3%}}
+@media(max-width:900px){.brand{font-size:17px}nav{gap:17px}.hero{min-height:480px}.actions{gap:16px}.actions a{font-size:15px}.actions .pill{padding:13px 18px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:1fr;gap:40px;margin-top:42px}.layer{margin-bottom:12px}.path p{margin:10px 0 15px}.split{gap:6%}}
+@media(max-width:760px){
+  html{scroll-padding-top:56px}
+  .bar{height:57px}
+  #toggle{display:grid;width:42px;height:42px;align-content:center;justify-content:center;gap:6px}
+  #toggle span{display:block;width:21px;height:2px;background:currentColor}
+  #toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+  #toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  nav{display:none;position:absolute;left:0;right:0;top:57px;padding:20px 6% 35px;background:white;border-bottom:1px solid var(--rule);font-size:18px}
+  #toggle[aria-expanded=true]+nav{display:flex;flex-direction:column;align-items:start}
+  .hero{padding:48px 0 12px;display:block;text-align:center}
+  .hero-text{width:100%}
+  h1{font-size:clamp(51px,14.8vw,84px);margin:20px 0 22px}
+  .preview,.actions{justify-content:center}
+  .hero-text p,.hero-text p.intro{margin-left:auto;margin-right:auto;max-width:435px}
+  .hero-text p.intro{font-size:16px;margin-top:12px}
+  .actions{margin-top:23px;gap:18px}
+  #cell{position:static;transform:none;margin:7px auto 0;width:min(96%,380px)}
+  .section{padding:60px 0}
+  h2{font-size:clamp(36px,8.8vw,48px)}
+  .split,.invitations{grid-template-columns:1fr;gap:35px}
+  .invitations{gap:13px}
+  .filters button{font-size:13px;padding:8px 11px}
+  .lookup,input{width:100%}
+  .tools{margin-top:26px}
+  footer>.wrap{gap:16px}
+}
+@media(max-width:600px){#cards{grid-template-columns:1fr;gap:22px}.inside{padding:24px}.inside h3{font-size:27px}.dfoot,.dbar{padding:13px 5%}.dfoot a{font-size:15px}.dfoot button{padding:10px 13px}#number{font-size:11px}}
+@media(max-width:365px){.actions{gap:14px}.actions .pill{padding:12px;gap:8px}.actions a{font-size:14px}.tag{display:block;width:max-content;margin:3px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#conjectures">Skip to conjectures</a>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHgyPSIuOSIgeTE9IjAiIHkyPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzA5YzViMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NjllMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMzEgOWExNS41IDE1LjUgMCAxIDAgMCAyMiIgc3Ryb2tlPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0zMSAxNWE5IDkgMCAxIDAgMCAxMCIgc3Ryb2tlPSIjMzI1NmRlIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIyMCIgcj0iMi40IiBmaWxsPSIjNjMzZWUwIi8+PC9zdmc+Cg==" alt="" width="32" height="32">Cancer Conjectures</a>
+    <button aria-label="Menu" id="toggle" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="#conjectures">Conjectures</a><a href="#vision">Vision</a>
+      <a href="https://vazquezgarcialab.mgh.harvard.edu/collaboratory/" target="_blank" rel="noopener">Layer 0 <span aria-hidden="true">↗︎</span></a>
+      <a href="#about">About</a><a class="pill dark" href="#join">Get involved</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="name">
+    <div class="hero-text">
+      <div class="eyebrow preview">Concept preview</div>
+      <h1 id="name">Cancer<br><span>Conjectures</span></h1>
+      <p>What if the clue one cancer lab needs is already in the hands of another?</p>
+      <p class="intro">We propose bringing scientists and AI agents together to connect those clues, publish bold predictions and invite the world to test them.</p>
+      <div class="actions"><a class="pill" href="#conjectures">Explore conjectures <span aria-hidden="true">↓</span></a><a class="text-link" href="#vision">Our vision <span aria-hidden="true">›</span></a></div>
+    </div>
+    <canvas id="cell" aria-hidden="true"></canvas>
+  </section>
+  <section id="conjectures" class="pale">
+    <div class="wrap section">
+      <div class="eyebrow">The collection</div>
+      <h2>Open questions in cancer.</h2>
+      <p class="lead">Each conjecture makes a prediction. Explore the published evidence, a competing explanation and what could prove the prediction wrong.</p>
+      <div class="tools"><div class="filters" role="group" aria-label="Filter by research theme"></div>
+      <label class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search by cancer or gene" aria-label="Search by cancer or gene"></label></div>
+      <p id="count" role="status"></p>
+      <div id="cards"></div>
+      <div class="center"><button class="outline pill" id="expand">View all 8 conjectures</button></div>
+      <noscript>Enable JavaScript to browse the eight illustrated questions and their sources.</noscript>
+    </div>
+  </section>
+  <section id="vision" class="section wrap">
+    <div class="eyebrow">Our vision</div>
+    <h2>Make the question public.<br><span class="soft">Follow it to an answer.</span></h2>
+    <p class="lead">An AI model can read a paper. It cannot know which experiment surprised a scientist last week or why a clinician doubts the simplest explanation. We want those observations to shape what AI helps us ask next.</p>
+    <div class="path">
+      <article>
+        <div class="layer">Layer 0</div>
+        <h3>Find the people.</h3>
+        <p>The Cancer Data Collaboratory maps labs, datasets and research tools at the Krantz Family Center for Cancer Research. Built by Luca Pinello and Ignacio Vázquez-García, it gives us a starting point for connecting groups that may hold different parts of an answer.</p>
+        <a class="text-link" target="_blank" rel="noopener" href="https://vazquezgarcialab.mgh.harvard.edu/collaboratory/">Explore the Collaboratory ↗︎</a>
+      </article>
+      <article>
+        <div class="layer">Layer 1</div>
+        <h3>Publish a prediction.</h3>
+        <p>With permission, AI agents could compare a lab’s observation with papers and other data. Generative AI could propose several explanations. Scientists would check the sources, look for contradictions and publish a prediction that distinguishes between them.</p>
+        <a class="text-link" href="#conjecture/lung-resistance">Read an example ›</a>
+      </article>
+      <article>
+        <div class="layer">Layer 2</div>
+        <h3>Put it to the test.</h3>
+        <p>Each published conjecture would have a plan for validation. An internal lab, an independent group or a joint team would take it on. The public page would follow the evidence, including a failed prediction, an inconclusive test or a more interesting question.</p>
+        <a class="text-link" href="#join">Bring a test ›</a>
+      </article>
+    </div>
+  </section>
+  <section id="about" class="pale">
+    <div class="wrap section split">
+      <div><div class="eyebrow">About</div><h2>Who’s behind<br>the idea?</h2>
+      <p class="lead">Cancer Conjectures is a proposed collaboration between researchers at Mass General Brigham and the Broad Institute.</p>
+      <p class="note">This concept preview illustrates how the initiative could work. Institutional participation and individual roles are proposed.</p></div>
+      <div><h3>Proposed founding group</h3>
+      <ul class="people">
+        <li><a href="https://pinellolab.org/" target="_blank" rel="noopener">Luca Pinello<small>Generative AI and functional genomics</small></a></li>
+        <li><a href="https://www.broadinstitute.org/bios/gad-getz" target="_blank" rel="noopener">Gad Getz<small>Cancer genomics</small></a></li>
+        <li><a href="https://vazquezgarcialab.mgh.harvard.edu/projects/ignacio_vazquez-garcia/" target="_blank" rel="noopener">Ignacio Vázquez-García<small>Tumor evolution</small></a></li>
+        <li><a href="https://www.broadinstitute.org/bios/bo-xia" target="_blank" rel="noopener">Bo Xia<small>Genome regulation and evolution</small></a></li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="join" class="section wrap">
+    <div class="eyebrow">Get involved</div>
+    <h2>Which question would you take on?</h2>
+    <p class="lead">Tell us which conjecture caught your attention and what you could bring to it. Select an invitation to start an email to Luca Pinello.</p>
+    <div class="invitations">
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Research%20collaboration"><h3>Research labs</h3>Challenge a prediction or propose an independent test.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Pharma%20and%20biotech"><h3>Pharma &amp; biotech</h3>Bring a model, a compound or a way to measure a response.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20AI%20partnership"><h3>AI &amp; technology</h3>Compare predictions on a question whose answer is still unknown.</a>
+      <a href="mailto:lpinello@mgh.harvard.edu?subject=Cancer%20Conjectures%20%7C%20Philanthropy"><h3>Philanthropy</h3>Help a team pursue a question and share the answer with everyone.</a>
+    </div>
+    <p class="note">Please keep initial inquiries free of confidential information and patient details.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHgyPSIuOSIgeTE9IjAiIHkyPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzA5YzViMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4NjllMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBkPSJNMzEgOWExNS41IDE1LjUgMCAxIDAgMCAyMiIgc3Ryb2tlPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0zMSAxNWE5IDkgMCAxIDAgMCAxMCIgc3Ryb2tlPSIjMzI1NmRlIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIyMCIgcj0iMi40IiBmaWxsPSIjNjMzZWUwIi8+PC9zdmc+Cg==" width="27" height="27" alt="">Cancer Conjectures</a>
+  <p>Concept preview · December 2026<br>These examples are untested research hypotheses. They cannot guide diagnosis or treatment. Illustrations are artistic interpretations.</p>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+<dialog aria-labelledby="detail-title"><div class="dbar"><span id="number"></span><button id="close" aria-label="Close conjecture">×</button></div><article id="body"></article><div class="dfoot"><button id="copy" class="pill outline">Copy link</button><a id="next" class="text-link">Next conjecture →</a></div></dialog>
+
+<!-- hero -->
+<script>
+/* Procedural layers for Cancer Conjectures. No external images or data. */
+(() => {
+  "use strict";
+  const tau = Math.PI * 2, {sin, cos, pow, abs} = Math;
+  const ice = '#04cbc7', teal = '#0097b7', cyan = '#00b4f5', blue = '#006eed',
+        indigo = '#163dd5', purple = '#773fe4', deep = '#2830a5', white = '#ffffff';
+  function rng(s) {
+    return () => (s = Math.imul(1664525,s) + 1013904223 >>> 0) / 4294967296;
+  }
+  function gradient(g, stops) {
+    stops.forEach(([x, c]) => g.addColorStop(x, c));
+    return g;
+  }
+  function dot(c, x, y, radius, color, alpha) {
+    c.globalAlpha = alpha;
+    c.beginPath(); c.arc(x,y,radius,0,tau); c.fillStyle = color; c.fill();
+  }
+  function wash(c,x,y,r,hue,opacity) {
+    const g = c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,hue); g.addColorStop(1,hue+'00');
+    c.globalAlpha=opacity; c.fillStyle=g; c.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function stroke(c, w, hue, opacity) {
+    c.globalAlpha = opacity; c.strokeStyle = hue; c.lineWidth = w; c.stroke();
+  }
+  function trace(c, fn, from=0, to=tau, n=205) {
+    c.beginPath();
+    for (let j=0; j<=n; ++j) {
+      const [x,y] = fn(from+(to-from)*j/n);
+      if (!j) c.moveTo(x,y); else c.lineTo(x,y);
+    }
+  }
+  const radius = t => 190 + 7*sin(2*t+.4) + 9*cos(3*t+3.7) + 9*sin(4*t-1.25) + 5*cos(7*t-2.3) + 2.4*sin(11*t+1.3) + sin(19*t);
+  const polar = (t,r) => [cos(t)*r, sin(t)*r*.984];
+  const surface = t => polar(t,radius(t));
+  const colorAt = (x,y) => (x+y*.62 < -76 ? ice : x+y*.62 < -25 ? teal : x+y*.62 < 36 ? blue : x+y*.62 < 122 ? indigo : purple);
+  function grain(c,random,n,fn,size,light=false) {
+    for (let i=0; i<n; i++) {
+      const [x,y]=fn(random()*tau,random());
+      dot(c,x,y,.22+size*pow(random(),5),light?white:colorAt(x,y),.09+.76*random());
+    }
+  }
+  function palette(c,r) {
+    return gradient(c.createLinearGradient(-r,-.6*r,r,.68*r),[
+      [0,'#18dfbc'],[.15,teal],[.36,cyan],[.53,blue],[.73,indigo],[.86,purple],[1,'#3675ff']]);
+  }
+  function shell(c) {
+    const rnd = rng(347), g=palette(c,165);
+    wash(c, -46,-44,204,ice,.17);
+    wash(c, 40,36,210,blue,.2);
+    trace(c,surface);
+    c.closePath(); c.save(); c.clip();
+    c.globalAlpha=.22; c.fillStyle=g; c.fill();
+    wash(c,-10,-8,200,white,1);
+    wash(c,-103,-102,120,white,.78);
+    wash(c,68,148,144,indigo,.42);
+    wash(c,118,-116,114,cyan,.4);
+    wash(c,-142,56,144,cyan,.55);
+    // Slightly offset contours create the transparent, pleated membrane.
+    for (let j=0; j<108; j++) {
+      const f=j/108;
+      trace(c, t => polar(t,radius(t)-f*f*34*(1+.36*sin(4*t+f*2)+.36*cos(5*t-f*3))));
+      stroke(c,.68,g,.132);
+    }
+    for (let k=0;k<17;k++) {
+      let a = k*.37+.25*rnd(), span = 1.35+rnd()*2.4,
+          f0=rnd()*43, wav=16+18*rnd(), delta=11+42*rnd(),phase=12*rnd();
+      const ribbon = (t,v) => {
+        const u=(t-a)/span;
+        return polar(t,radius(t)-27-f0+wav*cos(4*t+v+phase)-delta*v*sin(u*5.5+phase)+12*sin(6*t-v*2));
+      };
+      const light=k%4===1;
+      for (let j=0;j<29;j++) {
+        const f=j/28;
+        trace(c,t=>ribbon(t,f),a,a+span,116);
+        stroke(c,j===0?1.1:.62,light?white:g,j===0?.36:.13);
+      }
+      grain(c,rnd,200,(t,v)=>ribbon(a+span*t/tau,v),.94,light);
+    }
+    grain(c,rnd,3100,(t,v)=>polar(t,radius(t)-2-75*pow(v,2)),1.1);
+    c.restore();
+    trace(c,surface); stroke(c,1.24,g,.76);
+    for (let j=0;j<29;j++) {
+      trace(c,t=>polar(t,radius(t)+j*.64*(1+.78*cos(4*t+j*.081)+.15*sin(13*t))));
+      stroke(c,.54,g,.133*(1-j/29)+.02);
+    }
+    grain(c,rnd,1700,(t,v)=>polar(t,radius(t)+19*v*v),.98);
+  }
+  function nucleus(c) {
+    const rnd=rng(96);
+    const radial=t=>102+12*sin(3*t+.55)+11*cos(2*t-.6)-5*cos(5*t)+4*sin(8*t+.6);
+    const point=t=>polar(t,radial(t));
+    const g=gradient(c.createLinearGradient(-72,-78,75,90),
+      [[0,'#12cfee'],[.23,'#0092f3'],[.52,'#173dda'],[.76,'#7437df'],[1,'#4287fe']]);
+    wash(c,14,12,146,purple,.6);
+    wash(c,7,9,128,indigo,.8);
+    trace(c,point); c.closePath(); c.save(); c.clip();
+    c.fillStyle=g; c.globalAlpha=.96; c.fill();
+    wash(c,2,5,100,deep,.86);
+    wash(c,-42,-48,68,cyan,.7);
+    wash(c,70,34,87,'#c67bff',.47);
+    // Nested strands, with molecular-scale flecks along the folds.
+    for (let i=0;i<14;i++) {
+      const a=rnd()*tau, k=2+Math.floor(3*rnd()), x0=(rnd()-.5)*92,y0=(rnd()-.5)*92,
+        angle=Math.atan2(y0,x0), r=27+33*rnd(), w=9+15*rnd();
+      const strand = (t,f) => {
+        const b=t+angle;
+        const l=r+w*f+14*cos(t*k+a+f*1.65)+4*sin(5*t+f*3);
+        return [x0+l*cos(b)+f*8*cos(5*b),y0+l*sin(b)+f*10*sin(t*4)];
+      };
+      for(let j=0;j<15;j++) {
+        trace(c,t=>strand(t,j/14),0,tau,164);
+        stroke(c,j===0?.88:.49,[white,'#89f5ff','#afaaff','#15d3fd',deep][i%5],j===0?.62:.22);
+      }
+      grain(c,rnd,150,strand,.97,true);
+    }
+    for(let j=0;j<50;j++) {
+      trace(c,t=>polar(t,radial(t)-j*j*.00924*(1+.65*cos(5*t+j*.05))));
+      stroke(c,.72,white,.18);
+    }
+    grain(c,rnd,2400,(t,u)=>polar(t,radial(t)*Math.sqrt(u)),1.1,true);
+    c.restore(); trace(c,point); stroke(c,1.6,white,.96);
+    for(let j=0;j<38;j++){
+      trace(c,t=>polar(t,radial(t)+j*.6*(1+.5*cos(5*t+j*.04))));
+      stroke(c,.66,g,.28*(1-j/39));
+    }
+    grain(c,rnd,720,(t,u)=>polar(t,radial(t)+u*16),1.18);
+  }
+  function veil(c) {
+    const rnd=rng(19), g=palette(c,169);
+    for(let k=0;k<9;k++) {
+      const angle=k*.77,a=14*rnd(),b=rnd()*5,s=1+rnd()*.63;
+      const curve=(t,v)=>{
+        const r=137+24*cos(3*t+a+v*1.1)+10*sin(t*5+v);
+        const dx=r*cos(t),dy=r*sin(t)*(s-.47)+v*25*cos(2*t+b);
+        return [dx*cos(angle)-dy*sin(angle),dx*sin(angle)+dy*cos(angle)];
+      };
+      for(let j=0;j<18;j++){
+        trace(c,t=>curve(t,j/17));
+        stroke(c,j===17?.92:.54,k%2?g:white,j===17?.67:.181);
+      }
+      grain(c,rnd,160,curve,1.4,k%2===0);
+    }
+    wash(c,-122,-76,88,white,.46);
+    grain(c,rnd,2200,(t,v)=>polar(t,radius(t)*Math.sqrt(v)),1.26,true);
+    for(let i=0;i<126;i++){
+      const t=tau*rnd(),[x,y]=polar(t,radius(t)*(.48+rnd()*.47));
+      const r=1+pow(rnd(),3)*6, hue=colorAt(x,y);
+      wash(c,x,y,r*2.2,hue,.34); dot(c,x,y,r,hue,.56);
+      dot(c,x-r*.18,y-r*.26,r*.52,white,.83);
+    }
+  }
+  window.mountCell = function(canvas) {
+    if (!canvas || !canvas.getContext) return;
+    const c=canvas.getContext('2d'); if(!c) return;
+    let layers=[], particles=[], frame=0, last=0, time=0, x=0,y=0,tx=0,ty=0,
+        visible=true, disposed=false, k=1;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+    const rand=rng(792);
+    for(let i=0;i<1050;i++) {
+      const a=rand()*tau,r=radius(a)+5+(76+abs(cos(a))*16)*pow(rand(),1.8),
+        [u,v]=polar(a,r),size=.36+pow(rand(),8)*3.2, alpha=Math.min(.9,.2+.74*rand())*Math.max(0,Math.min(1,(253-Math.hypot(u*.886,v))/36));
+      if(alpha>.018)particles.push({u,v,a,alpha,size,hue:colorAt(u,v),f:.36+rand()*.65});
+    }
+    function paint() {
+      c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,canvas.width,canvas.height);
+      c.setTransform(k,0,0,k,canvas.width/2,canvas.height/2);
+      for(const f of particles) {
+        const t=f.f*time+f.a*7,u=f.u+6*sin(t)+x*6,v=f.v+6*cos(t+f.a)+y*6;
+        dot(c,u,v,f.size,f.hue,f.alpha*(.81+.19*cos(t)));
+        if(f.size>2.35) dot(c,u-.52,v-.63,f.size*.47,white,.78);
+      }
+      function draw(n,dx,dy,r,z) {
+        c.save(); c.globalAlpha=1; c.translate(dx,dy); c.rotate(r); c.scale(z,z);
+        c.drawImage(layers[n],-250,-250,500,500); c.restore();
+      }
+      draw(0,x*2,y*2,.034*sin(time*.39),1+.009*sin(time*.95));
+      draw(1,-4+x*10+3*cos(time*.49),-4+y*9+2*sin(time*.57),-.08*sin(time*.45),1+.018*cos(time*.79));
+      draw(2,x*5,y*5,.05*sin(time*.43),1+.013*sin(time*.64));
+    }
+    function loop(t) {
+      frame=0;
+      if(disposed||!visible||document.hidden||!layers.length)return;
+      if(reduce.matches){paint();return}
+      if(t-last>=1000/30-1){
+        time+=Math.min((t-last)/1000,.08); last=t;
+        x+=(tx-x)*.079; y+=(ty-y)*.079; paint();
+      }
+      frame=requestAnimationFrame(loop);
+    }
+    function wake(){if(!frame&&!disposed) frame=requestAnimationFrame(loop)}
+    function size() {
+      const dpr=Math.min(2.25,devicePixelRatio||1);
+      const w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+      if(!w||!h)return;
+      const next=Math.min(w/560,h/510);
+      if(layers.length&&canvas.width===w&&canvas.height===h)return;
+      canvas.width=w; canvas.height=h; k=next;
+      const res=Math.min(1600,Math.max(720,Math.ceil((k*500)/180)*180));
+      if(!layers.length||layers[0].width<res) {
+        layers=[shell,nucleus,veil].map(fn=>{
+          const s=document.createElement('canvas');s.width=s.height=res;
+          const ctx=s.getContext('2d');
+          ctx.setTransform(res/500,0,0,res/500,res/2,res/2); fn(ctx); return s;
+        });
+      }
+      paint(); wake();
+    }
+    function move(e){
+      if(reduce.matches)return;
+      const r=canvas.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;
+    }
+    function leave(){tx=ty=0}
+    const ro=new ResizeObserver(size); ro.observe(canvas);
+    const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake()});io.observe(canvas);
+    canvas.addEventListener('pointermove',move); canvas.addEventListener('pointerdown',move);
+    canvas.addEventListener('pointerleave',leave);canvas.addEventListener('pointercancel',leave);
+    document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',wake);
+    size();
+    return ()=>{disposed=true; cancelAnimationFrame(frame); io.disconnect();ro.disconnect();
+      canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerdown',move);
+      canvas.removeEventListener('pointerleave',leave);canvas.removeEventListener('pointercancel',leave);
+      document.removeEventListener('visibilitychange',wake);reduce.removeEventListener('change',wake);layers=[];};
+  };
+})();
+
+</script>
+
+<!-- illustrate -->
+<script>
+/* Eight original illustrations, seeded so the same case keeps its identity. */
+window.illustrate = function illustrate(canvas,index) {
+  'use strict';
+  const ctx=canvas.getContext('2d'); if(!ctx)return;
+  canvas.width=840;canvas.height=400;
+  ctx.setTransform(2,0,0,2,0,0);
+  const {cos,sin,PI,sqrt,pow}=Math,T=PI*2,W='#ffffff';
+  let seed=45678+index*123;
+  const rand=()=> (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296;
+  const [a,b,c]=[
+    ['#09c9ba','#0070ec','#6d29db'],
+    ['#fe7663','#e52689','#5326d7'],
+    ['#00c3ad','#0087ca','#1243c2'],
+    ['#33c7ff','#513be2','#d84fcb'],
+    ['#ff9a4c','#e82658','#ab2477'],
+    ['#7462fb','#3254c5','#05bfc3'],
+    ['#08bfa6','#0079a7','#fb7c38'],
+    ['#fa8461','#a738c9','#214acb']
+  ][index%8];
+  function ramp(x1,y1,x2,y2,...colors) {
+    const g=ctx.createLinearGradient(x1,y1,x2,y2);
+    colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col)); return g;
+  }
+  function dot(x,y,r,col,alpha=1) {
+    ctx.beginPath();ctx.arc(x,y,r,0,T);ctx.fillStyle=col;ctx.globalAlpha=alpha;ctx.fill();
+  }
+  function glow(x,y,r,col,alpha=1) {
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,col);g.addColorStop(1,col+'00');
+    ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function line(fn,n,width,col,alpha,fill=0){
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const [x,y]=fn(i/n);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    if(fill){ctx.fillStyle=col;ctx.globalAlpha=fill;ctx.fill()}
+    ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();
+  }
+  function bead(x,y,r,col,alpha=1){
+    glow(x,y,r*2.25,col,.27*alpha);
+    dot(x,y,r,col,.85*alpha);
+    dot(x-r*.16,y-r*.24,r*.56,W,.86*alpha);
+  }
+  function specks(fn,n,col,size=1,opacity=1){
+    for(let i=0;i<n;i++){
+      const [x,y]=fn(rand(),rand());
+      dot(x,y,.3+size*pow(rand(),5),col,opacity*(.14+rand()*.72));
+    }
+  }
+  function cell(x,y,r,col,col2,aspect=1,rot=0,detail=0) {
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(1,aspect);
+    const phase=rand()*T, g=ramp(-r,-r,r,r,col,col2);
+    const shape=(t,p)=>{let u=t*T,d=r*p*(1+.09*sin(3*u+phase)+.05*cos(5*u-phase)+.04*sin(8*u+phase)); return [d*cos(u),d*sin(u)]};
+    glow(0,0,1.48*r,col2,.41);
+    line(t=>shape(t,1),60,1,g,.85,.24);
+    for(let i=0;i<6+detail;i++)line(t=>shape(t,.66+i/(6+detail)*.36+.12*sin(2*T*t+i/4)),48,.55,i%3?g:W,.46);
+    glow(-.34*r,-.37*r,r*.84,W,.88);
+    const m=phase*.64;
+    ctx.translate(.16*r*cos(m),.15*r*sin(m));
+    line(t=>shape(t,.49),57,1,W,.8);
+    line(t=>shape(t,.47),57,.7,col2,.76,.73);
+    for(let i=0;i<detail;i++)line(t=>shape(t,.3+.13*sin(5*t*T+i*.22)),45,.45,W,.28);
+    specks((u,v)=>shape(u,v),Math.round(2*r),W,.97);
+    dot(-.12*r,-.11*r,.13*r,W,.62);
+    ctx.restore();
+  }
+  ctx.fillStyle=W;ctx.fillRect(0,0,420,200);
+  const g=ramp(0,0,420,180,a,b,c);
+  ctx.fillStyle=g;ctx.globalAlpha=.066;ctx.fillRect(0,0,420,200);
+  glow(90,118,201,a,.18);glow(340,106,186,c,.18);
+  specks((u,v)=>[420*u,200*v],500,g,1.48,.57);
+  function flow(fn,col,n=60) {
+    for(let i=0;i<=n;i++)line(t=>fn(t,i/n),100,.84,i%9===0?W:col,i%9===0?.88:.39);
+    specks((u,v)=>fn(u,v*1.5-.25),950,col,1.48,.92);
+    specks(fn,360,W,1.22);
+  }
+  switch(index) {
+    case 0: {
+      for(let i=0;i<3;i++){
+        const stream=(u,v)=>{
+          const p=u*1.2-.1,y=104+39*sin(p*6.6+1.33)+22*cos(p*5+2.2);
+          return [420*p,y+(i-1)*(14*sin(p*8+1)+84*p*p)+(v-.5)*(35+28*cos(p*10+i))+9*sin(v*6+p*10+i)];
+        };
+        const col=[a,b,c][i];
+        flow(stream,ramp(0,0,390,0,a,b,col));
+        for(let k=0;k<12;k++){
+          const [x,y]=stream(rand(),rand());
+          bead(x,y,1+6*rand(),col);
+        }
+      }
+      break;
+    }
+    case 1: {
+      const strand=(p,v,k)=>{
+        const s=11*p+k*PI+v*.37;
+        return [460*p-20+14*cos(s),154-116*p+55*sin(s)+12*v];
+      };
+      for(let i=0;i<72;i++){
+        const p=i/71,[x,y]=strand(p,0,0),[u,v]=strand(p,0,1);
+        line(t=>[x+(u-x)*t,y+(v-y)*t],1,1.5,g,.61);
+        for(let k=0;k<4;k++)dot(x+(u-x)*k/4,y+(v-y)*k/4,1.9,W,.8);
+      }
+      for(let k=0;k<2;k++){
+        const fn=(p,v)=>strand(p,v-.5,k),col=k?ramp(0,0,400,0,b,c,c):ramp(0,0,400,0,a,a,b);
+        flow(fn,col,38);
+        for(let i=0;i<38;i++)bead(...fn(i/37,.5),2+2*rand(),k?c:b);
+      }
+      break;
+    }
+    case 2: {
+      const band=(p,v)=>[460*p-20,110+48*sin(7.1*p-.8)+(v-.5)*92];
+      for(let i=0;i<4;i++) {
+        const offset=[-.28,-.04,1,1.3][i];
+        flow((p,v)=>band(p,offset+.25*v+.08*sin(p*14+v)),i<2?a:c,14);
+      }
+      for(let i=-1;i<21;i++){
+        const p=i/19,t=7.1*p-.8;
+        const [x,y]=band(p,.48+.07*sin(i));
+        cell(x,y,29+6*rand(),i%3?a:b,i%5?b:c,.35,PI/2+.26*sin(3*t),7);
+      }
+      break;
+    }
+    case 3: {
+      const center=[215,105];
+      glow(...center,135,b,.75);
+      for(let k=0;k<32;k++){
+        const angle=k*.24,d=108+12*sin(k*.48);
+        line(t=>[215+d*cos(t*T+angle),105+d*.82*sin(t*T+angle+.28*sin(angle))],110,.6,g,.23);
+      }
+      for(let j=0;j<40;j++){
+        const x=rand()*420,y=rand()*200;
+        if(Math.hypot(x-215,y-105)>133)cell(x,y,3+rand()*10,a,x<210?b:c);
+      }
+      for(let j=0;j<52;j++){
+        const t=j*2.4,r=92*sqrt(1-j/52),x=215+r*cos(t),y=105+.86*r*sin(t);
+        cell(x,y,14+10*rand(),x+y>310?c:a,x>240?c:b,.85+rand()*.18,t,6);
+      }
+      break;
+    }
+    case 4: {
+      const river=(u,v)=>[450*u-15,142-89*u+17*cos(7*u)+(v-.5)*(102+32*cos(6*u))];
+      flow((u,v)=>river(u,v*1.45-.22),g,46);
+      for(const k of [-.15,1.11])flow((u,v)=>river(u,k+.2*v),k<0?a:c,19);
+      for(let i=0;i<29;i++) {
+        const u=(i+.6)/29,[x,y]=river(u,rand()),r=6+rand()*14;
+        if(i%9===4){cell(x,y,r*1.85,c,b,.97,2,11); continue;}
+        ctx.save();ctx.translate(x,y);ctx.rotate(rand()*1.45-1);ctx.scale(1,.28+rand()*.45);
+        const z=ctx.createRadialGradient(0,0,0,0,0,r);
+        [c,W,a,b,c].forEach((col,j)=>z.addColorStop(j*.25,col));
+        dot(0,0,r,z,.86);glow(-r*.4,-r*.55,r*.5,W,.9);ctx.restore();
+      }
+      break;
+    }
+    case 5: {
+      for(let h=0;h<3;h++){
+        const [x,y,r,col]=[[342,175,94,c],[44,18,100,a],[208,94,88,b]][h];
+        const island=(p,v)=>{
+          const u=p*T,d=r*(.18+v)*(1+.15*cos(3*u+v*4)+.106*sin(4*u+h)+.08*cos(7*u+v*7));
+          return [x+d*1.24*cos(u),y+d*.86*sin(u)];
+        };
+        glow(x,y,128,col,.42);
+        for(let j=0;j<56;j++)line(t=>island(t,j/50),145,.8,j%7?col:W,.42);
+        for(let j=0;j<380;j++){
+          const v=rand(), [u,w]=island(rand(),v);
+          bead(u,w,1+pow(rand(),2)*3.1,v<.6?col:h===2?a:c,.83);
+        }
+        glow(x,y,48,W,.9);
+      }
+      break;
+    }
+    case 6: {
+      for(let j=-1;j<5;j++)for(let i=-1;i<9;i++){
+        const x=i*56+(j%2)*28+rand()*8,y=j*49+rand()*8;
+        const hot=(x-210)**2+(y-100)**2<3500||rand()<.12;
+        cell(x,y,27+rand()*9,hot?c:a,hot?'#d44260':b,.86+rand()*.15,rand()*T,9);
+        if(hot)bead(x+8,y+5,6,b);
+      }
+      break;
+    }
+    case 7: {
+      const terrain=(u,v)=>{
+        const x=u*530-45+66*(v-.5),y=90+160*(v-.5);
+        const hill=(ox,oy,s)=>Math.exp(-((x-ox)**2+(y-oy)**2)/s);
+        return [x,y+46+7*cos(x*.03+v*3)-102*hill(260,80,3900)-68*hill(102,110,2125)-86*hill(415,116,2500)];
+      };
+      for(let i=0;i<64;i++){
+        const v=i/63;
+        line(t=>terrain(t,v),115,1.3,g,.87,.027);
+        for(let j=0;j<55;j++){
+          const [x,y]=terrain(j/54,v);
+          dot(x,y,1.1,i%4?W:c,.88);
+        }
+      }
+      for(let i=0;i<55;i++)line(t=>terrain(i/54,t),65,.7,g,.54);
+      specks((u,v)=>{const [x,y]=terrain(u,v);return [x,y-40*rand()]},1000,g,1.5);
+      break;
+    }
+  }
+};
+
+</script>
+
+<!-- conjectures -->
+<script>
+window.cases = [
+  {
+    id: '001',
+    slug: 'lung-resistance',
+    disease: 'Lung cancer',
+    theme: 'Treatment resistance',
+    title: 'Can we see resistance coming?',
+    teaser: 'A change in cell identity may reveal how a lung tumor will escape treatment before its DNA gives us the answer.',
+    prediction: 'In models of EGFR-mutant lung cancer, early changes in cell identity will predict the route of resistance to osimertinib more accurately than DNA mutations alone.',
+    evidence: 'Researchers studied 83 lung cancer samples collected at different stages of treatment. They found two common paths to resistance. Some tumors switched a growth signal called MAPK back on while keeping their original identity. Others changed cell identity while MAPK activity stayed low. Cells with altered identities were rare before treatment and more common when the cancer progressed. Whether those early clues can predict the path ahead remains open.',
+    counter: 'The early shift could be a temporary response to stress that occurs in tumors headed down either path.',
+    test: 'Compare predictions in independent lung cancer models before revealing which path each took. If adding early cell identity changes fails to improve accuracy over DNA alone, the conjecture loses support.',
+    need: 'A lung cancer research group with models tracked over time and a team that can interpret gene activity in individual cells.',
+    refs: [
+      {label: 'Two routes to resistance in Cancer Cell', url: 'https://pubmed.ncbi.nlm.nih.gov/43139027/'}
+    ]
+  },
+  {
+    id: '002',
+    slug: 'melanoma-gene-pair',
+    disease: 'Melanoma',
+    theme: 'Gene pairs',
+    title: 'Does the second target add enough to matter?',
+    teaser: 'Two genes help some melanoma cells grow. In a particular cell state, targeting one may do nearly as much as targeting both.',
+    prediction: 'In melanoma models with high levels of MITF, blocking DUSP4 and DUSP6 together will add too little growth inhibition over the stronger single target to warrant pursuing the pair.',
+    evidence: 'One study found that melanoma cells carrying certain BRAF or NRAS mutations grew poorly when they lost both DUSP4 and DUSP6. A separate team found that reducing DUSP4 alone could slow growth in melanoma models with high levels of MITF, a regulator of cell identity. The two findings raise a practical question about how much the second target contributes in that particular group.',
+    counter: 'Differences in how thoroughly each study suppressed the genes could hide a real advantage for the pair.',
+    test: 'Agree in advance on the smallest gain that would justify pursuing two targets. A reproducible gain above that threshold in independent models with high MITF would overturn the prediction.',
+    need: 'A melanoma research team and a cancer genomics group able to compare evidence for each target alone and the pair together.',
+    refs: [
+      {label: 'Paired dependencies in Nature Genetics', url: 'https://pubmed.ncbi.nlm.nih.gov/34857952/'},
+      {label: 'MITF and DUSP4 in Life Science Alliance', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9113946/'}
+    ]
+  },
+  {
+    id: '003',
+    slug: 'biliary-tp63',
+    disease: 'Biliary tract cancer',
+    theme: 'Biomarkers',
+    title: 'Can cell identity tell us more than tumor location?',
+    teaser: 'A pattern of active genes could reveal which biliary tract cancers rely on a protein called TP63 to keep growing.',
+    prediction: 'A score that measures how closely cells resemble a type of lining cell called a squamous cell will predict dependence on TP63 better than the site where the cancer began.',
+    evidence: 'An atlas of 63 biliary tract cancer cell lines linked patterns of gene activity to genes that the cells need for growth. The five cell lines most dependent on TP63 shared features of squamous cells. TP63 helps maintain that identity. Those five lines also carried changes in either SMAD4 or TGFBR2, making it difficult to tell which clue will travel best to other models.',
+    counter: 'The associated mutations may explain the dependence. The squamous features could simply identify the same few cell lines in the original atlas.',
+    test: 'Lock the score before evaluating models absent from the atlas. If it predicts dependence no more accurately than tumor location alone, the proposed marker falls short.',
+    need: 'An independent collection of biliary tract cancer models with information on tumor origin, gene activity and dependence on TP63.',
+    refs: [
+      {label: 'Biliary tract cancer atlas', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12353624/'},
+      {label: 'The atlas explained by Mass General Brigham', url: 'https://news.massgeneralbrigham.org/en/cell-line-atlas-resource-for-biliary-tract-cancer'}
+    ]
+  },
+  {
+    id: '004',
+    slug: 'drug-response-in-3d',
+    disease: 'Multiple cancers',
+    theme: 'Drug response',
+    title: 'Which drug discoveries hold up in 3D?',
+    teaser: 'A molecular resemblance might help us tell which findings from a flat dish carry over to a three-dimensional tumor model.',
+    prediction: 'Matching a 3D model to cell lines with similar gene activity will rank promising drugs more accurately than matching by the organ where the cancer began.',
+    evidence: 'The Broad Institute’s PRISM screen compared 4,518 drugs across 578 cancer cell lines. Some drugs affected only a subset of lines, and researchers could link several of these patterns to molecular features. Separately, the Cancer Dependency Map found that cancer cells can rely on different genes when grown in three dimensions. Whether drug responses carry over between the two settings is a distinct question.',
+    counter: 'The architecture of a 3D model can change how much drug reaches each cell. Gene activity measured in a flat dish might miss that effect.',
+    test: 'Compare both rankings with observed drug responses in 3D models kept out of the original analysis. If matching gene activity puts no more active drugs near the top, the prediction fails.',
+    need: 'An academic or industry partner with independent measurements of drug response in 3D cancer models for compounds covered by PRISM.',
+    refs: [
+      {label: 'The PRISM screen in Nature Cancer', url: 'https://www.nature.com/articles/s43018-019-0018-6'},
+      {label: '3D models in the Cancer Dependency Map', url: 'https://www.broadinstitute.org/news/cancer-dependency-map-now-includes-next-generation-3d-cancer-models'}
+    ]
+  },
+  {
+    id: '005',
+    slug: 'dll3-blood-marker',
+    disease: 'Small cell lung cancer',
+    theme: 'Biomarkers',
+    title: 'When a blood marker fades, which cells remain?',
+    teaser: 'A falling count of cancer cells carrying DLL3 could mask a population that is harder for treatment to reach.',
+    prediction: 'When circulating tumor cells rich in DLL3 decline early during tarlatamab treatment, persistence of cells with little DLL3 will predict earlier progression better than total cell counts alone.',
+    evidence: 'Tarlatamab directs immune cells toward cancer cells displaying a protein called DLL3. In a study of 20 people with small cell lung cancer, the amount of DLL3 on tumor cells in the blood before treatment was associated with clinical benefit. Some cancers lost the marker as resistance emerged. Others retained it and showed signs of impaired immune function. These patterns suggest several ways a cancer could escape.',
+    counter: 'Tumors vary in how readily they shed cells into the blood. A changing mix of circulating cells might poorly represent the cancer growing in tissue.',
+    test: 'In a separate study with follow-up over time, compare predictions made with and without the DLL3 profile. If total cell counts perform just as well, the extra measurement adds little.',
+    need: 'A clinical research group able to evaluate the prediction within an approved study of circulating tumor cells and treatment outcomes.',
+    refs: [
+      {label: 'Circulating tumor cells and tarlatamab', url: 'https://pubmed.ncbi.nlm.nih.gov/41532856/'},
+      {label: 'Study overview from Mass General Brigham', url: 'https://news.massgeneralbrigham.org/en/blood-test-predicts-benefit-from-tarlatamab'}
+    ]
+  },
+  {
+    id: '006',
+    slug: 'glioblastoma-neighborhoods',
+    disease: 'Glioblastoma',
+    theme: 'Cell states',
+    title: 'Can a tumor map foreshadow how brain cancer returns?',
+    teaser: 'Where cells live around pockets of low oxygen may help predict which kind of cancer cell dominates at recurrence.',
+    prediction: 'Adding the arrangement of cells around oxygen-poor regions at diagnosis to information about genetics and cell proportions will improve predictions of the dominant cancer cell state at recurrence.',
+    evidence: 'Spatial maps of glioblastoma reveal layers of cells in distinct states around regions with little oxygen. A separate study compared tumors from 59 people at diagnosis and recurrence. The dominant cancer cell state often changed, but the direction varied from one person to the next. Together, these observations raise a question that a simple count of cell types cannot answer. Does their arrangement matter?',
+    counter: 'Surgeons may sample different regions of the tumor at the two time points. An apparent change in cell state could reflect where the tissue came from.',
+    test: 'Compare predictions with and without spatial information in an independent series of paired tumors. A gain that disappears after accounting for sampling location would weaken the conjecture.',
+    need: 'A brain tumor research team with paired tissue maps and neuropathologists who can assess which regions are comparable.',
+    refs: [
+      {label: 'Spatial organization of glioblastoma in Cell', url: 'https://pubmed.ncbi.nlm.nih.gov/38653236/'},
+      {label: 'Cell states at diagnosis and recurrence', url: 'https://pubmed.ncbi.nlm.nih.gov/40346362/'}
+    ]
+  },
+  {
+    id: '007',
+    slug: 'pancreatic-cell-averages',
+    disease: 'Pancreatic cancer',
+    theme: 'Biomarkers',
+    title: 'Can a tumor average hide a vulnerability?',
+    teaser: 'Two molecular clues may be more revealing when they appear in the same pancreatic cancer cell.',
+    prediction: 'The fraction of cancer cells with both low SIRT6 and high LIN28B will predict reliance on LIN28B more accurately than tumor-wide averages of the two markers.',
+    evidence: 'Studies of pancreatic ductal adenocarcinoma linked low levels of a protein called SIRT6 to increased activity of LIN28B. Some pancreatic cancer models relied on LIN28B for growth. Separate work mapping metastatic pancreatic cancer found that cells in different states can coexist in one tumor. An average across that tumor could conceal whether the two molecular clues occur in the same cells or in different populations.',
+    counter: 'The apparent advantage of measuring individual cells might come from excluding surrounding healthy tissue. A carefully adjusted tumor average could work just as well.',
+    test: 'Compare the two predictions in independent pancreatic cancer models where reliance on LIN28B is known. If averages adjusted for the proportion of cancer cells perform equally well, the conjecture fails.',
+    need: 'A pancreatic cancer group with information about both markers in individual cells and independent evidence of which models depend on LIN28B.',
+    refs: [
+      {label: 'SIRT6 and LIN28B in pancreatic cancer', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4892983/'},
+      {label: 'Cell states in metastatic pancreatic cancer', url: 'https://pubmed.ncbi.nlm.nih.gov/40269162/'}
+    ]
+  },
+  {
+    id: '008',
+    slug: 'colorectal-liver-burden',
+    disease: 'Colorectal cancer',
+    theme: 'Drug response',
+    title: 'Does it matter how much cancer is in the liver?',
+    teaser: 'A scan can tell us more than whether cancer has reached the liver. Could that extra detail help explain trial results?',
+    prediction: 'In microsatellite-stable colorectal cancer of similar total volume, a larger share of tumor in the liver will predict less added benefit from checkpoint immunotherapy more precisely than a yes-or-no record of liver spread.',
+    evidence: 'A retrospective study followed 132 people with metastatic colorectal cancer of a common molecular type called microsatellite-stable. All received treatment that included an immune checkpoint inhibitor. The 93 people with liver metastases had poorer outcomes as a group. Because everyone received immunotherapy, the study could not tell whether liver involvement altered the benefit of that treatment or simply signaled a worse outlook overall.',
+    counter: 'A high share of disease in the liver could predict a worse outcome equally strongly with or without immunotherapy.',
+    test: 'Look for a difference in added benefit across levels of liver involvement in a randomized trial with and without immunotherapy. Similar benefit across levels would challenge the conjecture, even if survival differed overall.',
+    need: 'A clinical trial group and imaging specialists able to compare tumor volumes and outcomes across treatment arms within an approved analysis.',
+    refs: [
+      {label: 'Liver metastases and checkpoint therapy', url: 'https://pubmed.ncbi.nlm.nih.gov/41615712/'}
+    ]
+  }
+]
+
+</script>
+
+<!-- app -->
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const cases = window.cases, cards = $('#cards'), search = $('#query'), expand = $('#expand');
+  const menu = $('#toggle'), modal = $('dialog'), copy = $('#copy');
+  let theme = 'All', all = false, prior, originalTitle = document.title;
+  menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) menu.setAttribute('aria-expanded', false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', false); menu.focus();
+    }
+  });
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  const gallery = cases.map((c, index) => {
+    const a = el('a', '', 'card'), image = el('canvas'), content = el('div','','inside');
+    image.setAttribute('aria-hidden', 'true');
+    a.href = '#conjecture/' + c.slug;
+    a.setAttribute('aria-haspopup','dialog');
+    content.append(el('div', c.id + '   /   ' + c.disease, 'meta'), el('h3', c.title),
+      el('p', c.teaser), el('span','Read conjecture','text-link'));
+    a.append(image,content);
+    return {c, a, image, index, drawn:false};
+  });
+  const themes = ['All', ...new Set(cases.map(c => c.theme))];
+  for (const t of themes) {
+    const btn = el('button',t);
+    btn.onclick = () => {theme=t; all=false; render();};
+    $('.filters').append(btn);
+  }
+  function render(){
+    const q = search.value.trim().toLowerCase();
+    const filtered = theme !== 'All' || q.length;
+    const matches = gallery.filter(({c}) => (theme==='All'||c.theme===theme) &&
+      Object.values(c).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(q));
+    const items = filtered || all ? matches : matches.slice(0,3);
+    cards.replaceChildren();
+    for(const item of items) {
+      cards.append(item.a);
+      if(!item.drawn && window.illustrate) {
+        window.illustrate(item.image,item.index); item.drawn=true;
+      }
+    }
+    document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===theme));
+    $('#count').textContent = items.length ? (filtered ? items.length + ' matching' : all ? 'All 8' : '3 featured') +
+      (items.length===1?' conjecture':' conjectures')+'  ·  Illustrative hypotheses awaiting testing' :
+      'No matches. Try another term or clear your filters.';
+    expand.hidden = !!filtered && items.length>0;
+    expand.textContent = !items.length?'Clear filters':all?'Show featured questions':'View all 8 conjectures';
+    expand.setAttribute('aria-expanded', all || !!filtered);
+  }
+  search.addEventListener('input',render);
+  expand.onclick=()=>{
+    if(!cards.children.length) {search.value='';theme='All';all=false;}
+    else all=!all;
+    render();
+    if (all) {cards.children[3].focus({preventScroll:true});cards.children[3].scrollIntoView({block:'start'});}
+    else $('#conjectures').scrollIntoView();
+  };
+  function route(){
+    const index = cases.findIndex(c => location.hash==='#conjecture/'+c.slug);
+    if (index===-1) {
+      if (modal.open) modal.close();
+      document.title=originalTitle; return;
+    }
+    const c=cases[index], article=$('#body');
+    $('#number').textContent='Conjecture '+c.id+'  ·  Preview';
+    document.title=c.title+' | Cancer Conjectures';
+    const title=el('h2',c.title);title.id='detail-title';
+    const box=el('div','','box');box.append(el('h3','The prediction'),el('p',c.prediction));
+    article.replaceChildren(el('div',c.disease+'   /   '+c.theme,'meta'),title,el('p',c.teaser,'lead'),box);
+    for(const [name,value] of [
+      ['What we know',c.evidence],['Another explanation',c.counter],
+      ['What would change our minds',c.test],['Who could help',c.need]
+    ]) article.append(el('h3',name),el('p',value));
+    const invite=el('a','Discuss this conjecture ↗︎');
+    invite.href='mailto:lpinello@mgh.harvard.edu?subject='+encodeURIComponent('Cancer Conjectures '+c.id+' | '+c.title);
+    article.append(invite,el('h3','Published research'));
+    for(const ref of c.refs){
+      const a=el('a',ref.label+' ↗︎');a.href=ref.url;a.target='_blank';a.rel='noopener';article.append(a);
+    }
+    article.append(el('p','Illustrative, untested hypothesis · December 2026. This question cannot guide care. Please omit confidential information and patient details from inquiries.','note'));
+    $('#next').href='#conjecture/'+cases[(index+1)%cases.length].slug;
+    copy.textContent='Copy link';
+    if (!modal.open) modal.showModal();
+    modal.scrollTop=0;$('#close').focus({preventScroll:true});
+  }
+  document.addEventListener('click',e=>{
+    const link = e.target.closest('a[href^="#conjecture/"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if(!modal.open){
+      prior=link;
+      history.pushState({conjecture:true},'',link.hash);
+    } else history.replaceState(history.state,'',link.hash);
+    route();
+  });
+  function dismiss(){
+    if(history.state?.conjecture) {history.back();return;}
+    history.replaceState(null,'','#conjectures');
+    route();$('#conjectures').scrollIntoView();
+  }
+  modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+  modal.addEventListener('close',()=>{if(prior?.isConnected) prior.focus({preventScroll:true});prior=null;});
+  modal.onclick=e=>{if(e.target===modal) dismiss();};
+  $('#close').onclick=dismiss;
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.href);copy.textContent='Link copied';}
+    catch{window.prompt('Copy this link',location.href);}
+  };
+  window.addEventListener('hashchange',route);
+  render();route();
+  if (window.mountCell) window.mountCell($('#cell'));
+})();
+
+</script>
+</body>
+</html>
